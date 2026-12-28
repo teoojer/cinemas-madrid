@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>All-in-one Cinemas Madrid</title>
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Cines Madrid"><meta name="theme-color" content="#c8102e">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b0a0e);--card:light-dark(#fff,#280f15);--ink:light-dark(#1d1013,#fff1ee);--dim:light-dark(#6d5a5e,#c9a9ab);--line:light-dark(#e6d9da,#4a222a);--red:light-dark(#c8102e,#c8102e);--redink:light-dark(#b30d27,#ff8590);--soft:light-dark(#fdeeee,#3a141c);--teal:light-dark(#00695f,#5fd6c6);--tealbg:light-dark(#dff3f0,#0f3a37)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3,.cond{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+a{color:var(--redink)}:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.w{max-width:1080px;margin:auto;padding-inline:16px}[hidden]{display:none!important}
+.scroll{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}.scroll>*{flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--red);color:#fff;padding:14px 0 18px}
+header h1{font-size:26px}
+</style>
+<header><div class="w"><h1>All-in-one Cinemas Madrid</h1></div></header>
+
+<main>
+<style>
+#days{padding:14px 0 10px}
+.day{border:1px solid var(--line);background:var(--card);border-radius:8px;width:62px;height:62px;padding:4px;text-align:center;line-height:1.15;font-size:14px}
+.day b{display:block;font:700 24px/1 "Barlow Condensed",sans-serif}.day[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.day.all{width:76px;font-weight:600}
+#q{width:100%;height:48px;border:2px solid var(--ink);border-radius:8px;background:var(--card);padding:0 14px;font-size:17px}
+.chip{min-height:44px;border:1px solid var(--line);border-radius:22px;background:var(--card);padding:0 16px;font-weight:500}
+.chip[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
+#kinds,#cins{padding:10px 0 0}
+#nag{display:block;margin-top:14px;background:var(--tealbg);color:var(--teal);border-radius:8px;padding:12px 14px;text-decoration:none;font-weight:600}
+.count{color:var(--dim);margin:16px 0 4px}
+.film,.wi{display:grid;grid-template-columns:clamp(116px,34vw,190px) minmax(0,1fr);gap:0 16px;padding:18px 0;border-top:1px solid var(--line);align-items:start}
+.pb{border:0;background:none;padding:0;display:block;width:100%;border-radius:6px}
+.po{position:relative;display:block;aspect-ratio:2/3;border-radius:6px;overflow:hidden;container-type:inline-size;text-align:left;box-shadow:0 2px 10px #0003}
+.po svg,.po img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.po span{position:absolute;left:8cqw;right:8cqw;font-family:"Barlow Condensed","Arial Narrow",sans-serif}
+.po .pt{top:7cqw;font-weight:800;line-height:.95;text-transform:uppercase;overflow-wrap:break-word}.po .pd{bottom:6cqw;font-weight:600;font-size:8.5cqw;line-height:1.1}
+.hd{display:grid;grid-template-columns:minmax(0,1fr) 48px}.film h2{font-size:27px}.by{color:var(--dim);font-size:15px;margin-top:3px}
+.when{margin:10px 0 0;line-height:1.3}.when b{display:block;font:700 25px/1.1 "Barlow Condensed",sans-serif;color:var(--redink)}
+.go{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin-top:12px}.go .btn{min-height:44px}
+.lb{font-weight:600;font-size:14px;color:var(--teal);margin-top:4px}.lb.sn{color:var(--dim)}.why{margin:10px 0 0;font-size:16px;line-height:1.4}
+.star{width:48px;height:48px;border:0;background:none;padding:10px;margin-top:-10px}.star svg{width:28px;height:28px;fill:none;stroke:var(--ink);stroke-width:1.8}.star[aria-pressed=true] svg{fill:var(--red);stroke:var(--red)}
+.tools{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:8px;grid-column:1/-1}.tools a{min-height:44px;display:inline-flex;align-items:center;font-weight:600}
+.where{grid-column:1/-1;margin-top:12px}
+.ven{padding:8px 0}.ven>div:first-child{display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline}.ven strong{font-weight:600}
+.deal{color:var(--teal);font-weight:600;font-size:15px}.std{color:var(--dim);font-size:15px}.cy{color:var(--dim);font-size:15px}
+.times{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.t{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 13px;border-radius:6px;background:var(--soft);color:var(--ink);text-decoration:none;font-weight:700;font-size:17px;border:1px solid transparent}
+.t small{font-weight:500;font-size:13px;color:var(--dim)}.t:hover{border-color:var(--red)}.t.ns{background:none;border:1px dashed var(--dim)}
+.lk{display:inline-flex;align-items:center}.more{border:0;background:none;color:var(--redink);font-weight:600;min-height:44px;padding:0}
+.empty{padding:36px 0;max-width:36em}.empty h2{font-size:28px;margin-bottom:8px}
+@media(min-width:760px){.where{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}#list,.cards{display:grid;grid-template-columns:1fr 1fr;gap:0 36px;align-items:start}#list>.empty,#list>.count{grid-column:1/-1}}
+</style>
+<style>
+#hl{background:#14181c;color:#fff;padding:18px 0 22px}#hl h2{font-size:24px;margin-bottom:12px}
+.top4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:860px}.top4 .pb{border-radius:4px}.top4 .po{border-radius:4px;box-shadow:0 0 0 1px #ffffff33}.top4 .pb:hover .po{box-shadow:0 0 0 3px #00c030}
+@media(min-width:700px){.top4{gap:16px}.top4 .po,.top4 .pb{border-radius:6px}#hl h2{font-size:28px}}
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(680px,100vw);max-width:100vw;max-height:92dvh;border-radius:12px;overflow:auto}dialog::backdrop{background:#000a}
+@media(max-width:699px){dialog{margin:auto 0 0;border-radius:14px 14px 0 0}}
+#sheet .film{border:0;padding:0 18px 24px;grid-template-columns:clamp(120px,34vw,200px) minmax(0,1fr)}#sheet .where{display:block}
+#shx{display:block;margin-left:auto;width:52px;height:48px;border:0;background:none;font-size:28px;line-height:1}
+.ds{margin:10px 0 0;font-size:16px;line-height:1.42}.why{color:var(--teal);font-weight:500}
+</style>
+<section id="v-films"><div id="hl" hidden><div class="w"><h2>Don't miss</h2><div class="top4" id="t4"></div></div></div><div class="w">
+<a id="nag" href="#watchlist" hidden></a>
+<div id="days" class="scroll" role="group" aria-label="Day"></div>
+<input id="q" type="search" placeholder="Film, director or cycle" aria-label="Search films" autocomplete="off">
+<div id="kinds" class="scroll" role="group" aria-label="Type"></div>
+<div id="cins" class="scroll" role="group" aria-label="Cinema"></div>
+<p class="count" id="count"></p>
+<div id="list"></div>
+</div></section>
+
+<style>
+.view{padding-top:22px}.view>.w>h2{font-size:36px;margin-bottom:6px}.lead{color:var(--dim);margin:0 0 16px;max-width:42em}
+#addf{display:flex;gap:8px;margin:0 0 8px}#addt{flex:1;height:48px;border:1px solid var(--dim);border-radius:8px;background:var(--card);padding:0 14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:8px;border:1px solid var(--ink);background:none;font-weight:600;text-decoration:none;color:var(--ink)}
+.btn.main{background:var(--red);border-color:var(--red);color:#fff}
+.wi h3{font-size:26px}.wi .top{display:flex;justify-content:space-between;gap:12px}
+.x{flex:none;border:0;background:none;color:var(--dim);min-height:44px;padding:0 4px;text-decoration:underline}
+.urg{font-weight:600;color:var(--redink);margin:4px 0}.ok{font-weight:600;color:var(--teal);margin:4px 0}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.pick{text-align:left;cursor:pointer;flex-wrap:wrap;gap:0 7px;padding-block:7px}.pick small{white-space:normal}.pick small:last-child{flex-basis:100%}.pick[aria-pressed=true]{background:var(--ink);color:var(--bg)}.pick[aria-pressed=true] small{color:inherit}
+.grp{font-size:24px;margin:26px 0 8px}
+</style>
+<section id="v-foryou" class="view" hidden><div class="w"><h2>For you</h2><div id="fy"></div></div></section>
+<section id="v-watchlist" class="view" hidden><div class="w"><h2>Watchlist</h2>
+<p class="lead">Star a film, choose the session you want, then buy. A film stays under “Ticket still to buy” until you mark it as bought.</p>
+<form id="addf"><input id="addt" placeholder="Add a film you're waiting for" aria-label="Film title" maxlength="90" autocomplete="off"><button class="btn">Add</button></form>
+<p id="wmsg" class="urg" role="status"></p><div id="wl"></div></div></section>
+
+<style>
+.tog{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.sv{border-top:1px solid var(--line);padding:16px 0;display:grid;grid-template-columns:84px minmax(0,1fr);gap:0 14px}.sv .p{font:800 34px/1 "Barlow Condensed",sans-serif;color:var(--teal)}.sv h3{font-size:23px}.sv p{margin:4px 0 0}.sv .src{color:var(--dim);font-size:14px}
+</style>
+<section id="v-savings" class="view" hidden><div class="w"><h2>Young and student prices</h2>
+<p class="lead">Turn on what you have. Prices beside each cinema change to match.</p><div class="tog" id="tog"></div><div id="sv"></div></div></section>
+
+<style>.ci{border-top:1px solid var(--line);padding:14px 0;display:grid;gap:2px}.ci h3{font-size:23px}.ci .part{color:var(--redink)}.ci span{color:var(--dim)}@media(min-width:760px){#cl{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}}</style>
+<section id="v-cinemas" class="view" hidden><div class="w"><h2>Cinemas</h2><p class="lead">How far ahead each cinema's sessions are loaded, and when they were last checked. The cinema's own page always has the final word.</p><div id="cl"></div>
+<h2 style="font-size:30px;margin:34px 0 6px">Official posters</h2>
+<p class="lead">Paste your free TMDB API key once on each device. It is kept only in this browser and is sent only to TMDB.</p>
+<form id="kf" style="display:flex;gap:8px;max-width:560px"><input id="key" type="password" autocomplete="off" aria-label="TMDB API key" placeholder="TMDB API key" style="flex:1;height:48px;border:1px solid var(--dim);border-radius:8px;background:var(--card);padding:0 14px"><button class="btn main">Save</button></form>
+<p id="ks" role="status" style="font-weight:600"></p>
+<p class="lead" style="font-size:14px;margin:18px 0 30px"><img src="https://www.themoviedb.org/assets/v4/logos/v2/blue_short-8e7b30f73a4020692ccca9c88bafe5dcb6f8a62a4c6bc55cd9ba82bb2cd95f6c.svg" alt="TMDB" width="110" style="display:block;margin-bottom:8px">Posters come from <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a>. This product uses the TMDB API but is not endorsed or certified by TMDB.</p></div></section>
+<dialog id="sheet" aria-label="Film"><button id="shx" aria-label="Close">×</button><div id="shb"></div></dialog>
+</main>
+
+<style>
+nav{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);z-index:5;padding-bottom:env(safe-area-inset-bottom)}
+nav div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:640px;margin:auto}
+nav a{display:grid;place-items:center;gap:2px;height:64px;align-content:center;text-decoration:none;color:var(--dim);font-size:13px;font-weight:500}
+nav a[aria-current]{color:var(--redink);font-weight:700}nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:900px){.w{max-width:1240px;padding-inline:36px}#list .where,.cards .where{grid-template-columns:1fr}.film,.wi{grid-template-columns:170px minmax(0,1fr)}}
+@media(min-width:1150px){#list,.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 30px}#list .film,.cards .film{grid-template-columns:140px minmax(0,1fr)}}
+</style>
+<nav aria-label="Main"><div>
+<a href="#films"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 5v14M16 5v14M3 12h18"/></svg>Films</a>
+<a href="#foryou"><svg viewBox="0 0 24 24"><path d="M12 20S4 15 4 9.500A4.300 4.300 0 0 1 12 7a4.300 4.300 0 0 1 8 2.500C20 15 12 20 12 20z"/></svg>For you</a>
+<a href="#watchlist"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.8 6.3.8-4.6 4.4 1.2 6.3L12 17.2l-5.6 3.1 1.2-6.3L3 9.600l6.300-.8z"/></svg><span id="wn">Watchlist</span></a>
+<a href="#savings"><svg viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4zM10 15l4-6"/></svg>Savings</a>
+<a href="#cinemas"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>Cinemas</a>
+</div></nav>
+
+<script>
+{
+const $=i=>document.getElementById(i), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safe=u=>/^https:\/\//.test(u||'')?u:'';
+const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\([^)]*\)/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'x';
+const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const madrid=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));return{d:`${p.year}-${p.month}-${p.day}`,t:`${p.hour}:${p.minute}`}};
+const dt=d=>new Date(d+'T12:00:00Z'), fmt=(d,o)=>new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',...o}).format(dt(d));
+const nice=d=>d===now.d?'Today':fmt(d,{weekday:'short',day:'numeric',month:'short'});
+const addDay=(d,n)=>{const x=dt(d);x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)};
+const HOL=new Set(['2027-01-01','2027-01-06']);
+let now=madrid(), cinemas=[], watch={}, loaded=false, fail=false, open=new Set();
+const st={day:now.d,kind:'all',cin:'',q:''};
+let have=ls.get('acm-have',{student:true,jobo:false,mk2:false});
+const KINDS=[['all','Everything'],['old','Old films'],['new','New releases'],['special','Cycles and events'],['vo','Original version'],['unseen','Not seen yet']];
+const HAVE=[['student','Student or Carné Joven'],['jobo','JOBO pass'],['mk2','mk2 card']];
+const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.8 6.300.8-4.600 4.400 1.200 6.300L12 17.200l-5.600 3.100 1.200-6.300L3 9.600l6.300-.8z"/></svg>';
+
+/* price for one cinema and day: [text, isDeal] */
+function price(id,d,s){
+ const w=dt(d).getUTCDay(),h=HOL.has(d),mw=!h&&(w===1||w===3),tt=!h&&(w===2||w===4),wk=!h&&w>0&&w<6;
+ if(id==='dore')return have.student?['€2 student',1]:['€3',0];
+ if(id==='cineteca')return have.jobo&&wk?['Free with JOBO',1]:['about €3.50',0];
+ if(['princesa','plazaesp','retiro'].includes(id)){if(mw)return['€5.40 online',1];if(tt)return['€8.40 online',0];if(w===5&&!h&&have.student)return['€7 first session, at the box office',1];return['€9.70 online',0]}
+ if(id==='embajadores'||id==='rio'){if(mw)return['about €5.50',1];if(tt&&have.student)return['student discount, bring your card',1];return['',0]}
+ if(id==='verdi'){if(/Imprescindibles/i.test(s?.c||''))return['€4.90 classic',1];if(w===1&&!h)return['about €5.90',1];return['',0]}
+ if(id==='paz')return w===3&&!h&&have.mk2?['about €5 with mk2 card',1]:['',0];
+ if(id==='berlanga')return['usually €3.50',1];
+ if(id==='circulo')return have.student?['classics about €4 with Carné Joven',1]:['classics about €5.50',0];
+ if(id==='golem')return mw?['about €5.70',1]:['',0];
+ return['',0]}
+
+/* years for well-known films whose cinema does not state one */
+const YEARS=Object.fromEntries('2046:2004|big-fish:2003|casablanca:1942|cuando-harry-encontro-a-sally:1989|el-golpe:1973|el-padrino:1972|el-padrino-parte-ii:1974|el-resplandor:1980|gattaca:1997|gran-torino:2008|la-cena-de-los-idiotas:1998|la-ciudad-de-las-estrellas:2016|regreso-al-futuro:1985|12-hombres-sin-piedad:1957|call-me-by-your-name:2017|cleo-de-5-a-7:1962|dark-water:2002|dick-tracy:1990|el-quinto-elemento:1997|el-senor-de-los-anillos-la-comunidad-del-anillo:2001|el-viaje-de-chihiro:2001|gilda:1946|harakiri:1962|heavy-metal:1981|jamon-jamon:1992|la-aventura:1960|luces-de-la-ciudad:1931|misterioso-asesinato-en-manhattan:1993|ninotchka:1939|persona:1966|por-un-punado-de-dolares:1964|retrato-de-una-mujer-en-llamas:2019|rocky:1976|taxi-driver:1976|team-america-la-policia-del-mundo:2004|temblores:1990|testigo-de-cargo:1957|west-side-story:1961|zardoz:1974|intocable:2011|mi-vecino-totoro:1988|carol:2015|el-faro:2019|la-bruja:2015|a-k:1985|buenos-dias:1959|crepusculo-en-tokio:1957|he-nacido-pero:1932|historia-de-un-vecindario:1947|tokio-ga:1985|principios-de-verano:1951|kitchen:1989|la-chica-que-saltaba-a-traves-del-tiempo:2006|metropolis-live-by-morales:1927|close:2022'.split('|').map(x=>{const i=x.lastIndexOf(':');return[x.slice(0,i),+x.slice(i+1)]}));
+/* merge all cinemas into films */
+function films(){
+ const m={};
+ for(const c of cinemas)for(const s of c.sessions||[]){
+  if(s.d<now.d||(s.d===now.d&&s.t<now.t))continue;
+  const k=norm(s.f),i=(c.films||{})[s.f]||{},f=m[k]??={k,t:s.f,ss:[]};
+  for(const p of['dir','y','min','o','n'])if(i[p]&&!f[p])f[p]=i[p];
+  f.ss.push({...s,cid:c.id,cn:c.name})}
+ for(const f of Object.values(m)){f.ss.sort((a,b)=>(a.d+a.t).localeCompare(b.d+b.t));
+  if(!f.y&&!f.n&&YEARS[f.k])f.y=YEARS[f.k];
+  f.old=(f.y&&f.y<2021&&!f.n)||(!f.n&&f.ss.some(s=>/cl[aá]sic/i.test(s.c||'')))}
+ return m}
+const isVO=s=>/VOS|V\.O/i.test(s.v||'')||s.cid==='dore';
+function keep(f,s){return(st.day==='all'||s.d===st.day)&&(!st.cin||s.cid===st.cin)&&(st.kind!=='vo'||isVO(s))&&(st.kind!=='special'||s.c)}
+function hit(f){const q=norm(st.q);if(st.kind==='old'&&!f.old)return false;if(st.kind==='new'&&!f.n)return false;if(st.kind==='unseen'&&lb[f.k]?.s==='seen')return false;
+ return!st.q.trim()||[f.t,info[f.k]?.e,f.o,f.dir,...f.ss.map(s=>s.c)].some(x=>x&&norm(x).includes(q))}
+const pill=(s,showDay)=>`<a class="t${s.ns?' ns':''}" href="${esc(safe(s.u))}" target="_blank" rel="noopener" aria-label="${esc(`${s.t} ${nice(s.d)} at ${s.cn}, ${s.ns?'ticket page, not on sale at last check':'buy tickets'}`)}">${showDay?`<small>${esc(nice(s.d))}</small>`:''}${esc(s.t)}${s.v?`<small>${esc(s.v)}</small>`:''}</a>`;
+
+let F={};
+function draw(){
+ now=madrid(); if(st.day!=='all'&&st.day<now.d)st.day=now.d;
+ F=films(); const all=Object.values(F);
+ const ds=new Set(all.flatMap(f=>f.ss.map(s=>s.d)));
+ const keepX=$('days').scrollLeft;
+ const strip=[];for(let i=0;i<14;i++)strip.push(addDay(now.d,i));
+ const later=[...ds].filter(d=>!strip.includes(d)).sort();
+ $('days').innerHTML=`<button class="day all" data-day="all" aria-pressed="${st.day==='all'}">All<br>dates</button>`+[...strip,...later].map(d=>`<button class="day" data-day="${esc(d)}" aria-pressed="${st.day===d}">${d===now.d?'Today':esc(fmt(d,{weekday:'short'}))}<b>${esc(fmt(d,{day:'numeric'}))}</b>${esc(fmt(d,{month:'short'}))}</button>`).join('');
+ $('days').scrollLeft=keepX;
+ $('kinds').innerHTML=KINDS.map(([k,n])=>`<button class="chip" data-kind="${k}" aria-pressed="${st.kind===k}">${n}</button>`).join('');
+ $('cins').innerHTML=`<button class="chip" data-cin="" aria-pressed="${!st.cin}">All cinemas</button>`+cinemas.filter(c=>c.sessions.length).map(c=>`<button class="chip" data-cin="${esc(c.id)}" aria-pressed="${st.cin===c.id}">${esc(c.name)}</button>`).join('');
+ highlights();list(all);foryou();watchlist();savings();cines();nag()}
+/* English titles, descriptions and Letterboxd pages */
+let info={};
+const T=f=>info[f.k]?.e||f.t, tmid=f=>art[f.k]?.i||0;
+const lbx=f=>{const l=safe(info[f.k]?.l),id=tmid(f);return /boxd\.it/.test(l)?l:id?'https://letterboxd.com/tmdb/'+id+'/':l||'https://letterboxd.com/search/films/'+encodeURIComponent((info[f.k]?.e||f.o||f.t).replace(/[\/?#%]/g,' '))+'/'};
+/* Letterboxd: what you saved and what you have seen */
+let lb={},picks={};
+const badge=f=>{const m=lb[f.k];return!m?'':m.s==='want'?'<div class="lb">On your Letterboxd watchlist</div>':`<div class="lb sn">Seen${m.r?`, you gave it ${esc(m.r)} ★`:''}</div>`};
+function card(f,ss,all,why,big){
+  const by={};for(const s of ss)(by[s.cid]??=[]).push(s);
+  const s0=ss[0],op=big||open.has(f.k),p=price(s0.cid,s0.d,s0),vens=Object.values(by);
+  return`<article class="film"><button class="pb" data-more="${esc(f.k)}" aria-expanded="${op}" aria-label="Details: ${esc(T(f))}">${poster(f)}</button><div><div class="hd"><h2>${esc(T(f))}</h2><button class="star" data-star="${esc(f.k)}" aria-pressed="${!!watch[f.k]}" aria-label="${watch[f.k]?'Remove from':'Add to'} watchlist: ${esc(T(f))}">${STAR}</button></div>${badge(f)}<div class="by">${[f.y,f.dir,f.min?f.min+' min':''].filter(Boolean).map(esc).join(', ')}</div><p class="when"><b>${esc(nice(s0.d))}, ${esc(s0.t)}</b>${esc(s0.cn)}${s0.v?`, ${esc(s0.v)}`:''}${p[0]?`<br><span class="${p[1]?'deal':'std'}">${esc(p[0])}</span>`:''}</p>${info[f.k]?.d?`<p class="ds">${esc(info[f.k].d)}</p>`:''}${why?`<p class="why">${esc(why)}</p>`:''}<div class="go"><a class="btn main" href="${esc(safe(s0.u))}" target="_blank" rel="noopener">${s0.ns?'Ticket page':'Buy ticket'}</a>${big?'':`<button class="more" data-more="${esc(f.k)}" aria-expanded="${op}">${op?'Close':ss.length>1?`All ${ss.length} sessions`:'Details'}</button>`}<a class="more lk" data-lb="${esc(f.k)}" href="${esc(lbx(f))}" target="_blank" rel="noopener">Letterboxd</a></div></div>${op?`<div class="where">${vens.map(v=>{const q=all?['',0]:price(v[0].cid,v[0].d,v[0]),cy=[...new Set(v.map(x=>x.c).filter(Boolean))].join(', ');
+   return`<div class="ven"><div><strong>${esc(v[0].cn)}</strong>${q[0]?`<span class="${q[1]?'deal':'std'}">${esc(q[0])}</span>`:''}${cy?`<span class="cy">${esc(cy)}</span>`:''}</div><div class="times">${v.map(x=>pill(x,all)).join('')}</div></div>`}).join('')}${T(f)!==f.t?`<p class="by">Listed at the cinema as “${esc(f.t)}”</p>`:''}<div class="tools">${tools(f)}</div></div>`:''}</article>`}
+const whyOf=k=>picks.pick?.[k]||picks.diff?.[k]||picks.why?.[k]||'';
+const NICHE=new Set(['dore','cineteca','berlanga','circulo','equis','artistic']);
+/* four films to go to: saved or picked, few sessions left, soon, and rare */
+function tops(){
+ const days=d=>(dt(d)-dt(now.d))/864e5,mins=s=>dt(s.d)/6e4+ +s.t.slice(0,2)*60+ +s.t.slice(3),L=[];
+ for(const f of Object.values(F)){const m=lb[f.k]?.s,k=f.k;if(m==='seen'||watch[k]?.bought)continue;
+  let p=m==='want'?3:picks.pick?.[k]?3:picks.diff?.[k]?2.5:0;if(!p)continue;const n=f.ss.length,x=days(f.ss[0].d);
+  p+=n===1?3:n===2?2:n<5?1:n>15?-2:0;p+=x<=2?2:x<=7?1.5:x<=21?.5:0;if(f.ss.some(s=>NICHE.has(s.cid)))p++;if(f.y&&f.y<2000)p+=.5;if(whyOf(k))p+=.5;L.push({f,p})}
+ L.sort((a,b)=>b.p-a.p||(a.f.ss[0].d+a.f.ss[0].t).localeCompare(b.f.ss[0].d+b.f.ss[0].t));
+ const out=[],busy=[];
+ for(const{f}of L){const len=(f.min||110)+30,s=f.ss.find(s=>busy.every(([a,b])=>mins(s)>=b||mins(s)+len<=a));if(!s)continue;busy.push([mins(s),mins(s)+len]);out.push({f,s});if(out.length===4)break}
+ return out.sort((a,b)=>mins(a.s)-mins(b.s)).map(x=>x.f)}
+let shown='';
+function highlights(){const a=tops();$('hl').hidden=a.length<2;$('t4').innerHTML=a.map(f=>`<button class="pb" data-show="${esc(f.k)}" aria-label="${esc(T(f))}, ${esc(nice(f.ss[0].d))}">${poster(f)}</button>`).join('');
+ if(shown&&F[shown])$('shb').innerHTML=card(F[shown],F[shown].ss,true,whyOf(shown),true)}
+function foryou(){
+ const when=f=>f.ss[0].d+f.ss[0].t,has=o=>Object.keys(o||{}).map(k=>F[k]).filter(f=>f&&lb[f.k]?.s!=='seen').sort((a,b)=>when(a).localeCompare(when(b))),of=t=>Object.keys(lb).filter(k=>lb[k].s===t).map(k=>F[k]).filter(Boolean).sort((a,b)=>when(a).localeCompare(when(b)));
+ const S=[['On your Letterboxd watchlist','Films you already saved, showing in Madrid.',of('want'),picks.why],['Picked for you','Chosen from your ratings and reviews.',has(picks.pick).filter(f=>!lb[f.k]),picks.pick],['Something different','Less obvious, but close to what you like.',has(picks.diff).filter(f=>!lb[f.k]),picks.diff],['Loved it? See it on a big screen','Films you rated 4.5 or 5.',of('seen').filter(f=>lb[f.k].r>=4.5),{}]].filter(x=>x[2].length);
+ $('fy').innerHTML=S.length?S.map(([h,p,a,w])=>`<h3 class="grp">${h}</h3><p class="lead">${p}</p><div class="cards">${a.map(f=>card(f,f.ss,true,w?.[f.k])).join('')}</div>`).join(''):`<div class="empty"><h2>${loaded?'No recommendations yet':'Loading…'}</h2>${loaded?'<p>They appear once your Letterboxd history has been added.</p>':''}</div>`}
+function list(all){
+ if(!loaded){$('list').innerHTML=fail?'<div class="empty"><h2>The listings did not load</h2><p>Check your connection and open the app again.</p></div>':'<p class="count">Loading sessions…</p>';return}
+ const rows=all.filter(hit).map(f=>({f,ss:f.ss.filter(s=>keep(f,s))})).filter(r=>r.ss.length).sort((a,b)=>(a.ss[0].d+a.ss[0].t).localeCompare(b.ss[0].d+b.ss[0].t));
+ const n=rows.reduce((a,r)=>a+r.ss.length,0);
+ $('count').textContent=rows.length?`${rows.length} film${rows.length>1?'s':''}, ${n} session${n>1?'s':''}`:'';
+ $('list').innerHTML=rows.map(r=>card(r.f,r.ss,st.day==='all')).join('')
+  ||`<div class="empty"><h2>Nothing matches</h2><p>${st.q||st.kind!=='all'||st.cin?'Try fewer filters, or choose All dates.':'No sessions are loaded for this day yet. Most cinemas publish one week at a time.'}</p></div>`;
+ if(rows.some(r=>open.has(r.f.k)&&r.ss.some(s=>s.ns)))$('list').insertAdjacentHTML('beforeend','<p class="count">Dashed times are confirmed in the programme, but tickets were not on sale at the last check.</p>')}
+
+/* poster cards: the app's own abstract art, chosen by title, or the owner's picture */
+const PAL=[['#c8102e','#ffd9c7','#2b0710'],['#0b6e69','#f6d365','#042a2c'],['#e8a317','#7a1f1f','#fff3d6'],['#27408b','#ff8a73','#0d1733'],['#e4572e','#fbe9d0','#3a1230'],['#6b2d73','#f7b2ad','#210a2b'],['#2f6b3c','#f3e37c','#0c2413'],['#d94f70','#ffe8d9','#3b0d2b']],BW=[['#d8d4cf','#1a1819','#8f8a86'],['#262324','#ece7e1','#7d7775'],['#a8a29d','#f7f3ee','#201d1e']];
+const ART=[c=>`<circle cx="50" cy="92" r="30" fill="${c[1]}"/><path d="M0 104h100v46H0z" fill="${c[2]}"/><path d="M22 112h56M30 120h40M38 128h24" stroke="${c[1]}" stroke-width="2"/>`,
+c=>[0,1,2,3,4,5].map(i=>`<path d="M${i*20-10} 150 50 62l${i*20-30} 88z" fill="${c[1+i%2]}"/>`).join(''),
+c=>`<path d="M0 150V96h16V80h18v26h12V70h20v34h12V88h22v62z" fill="${c[2]}"/>`+[[20,88],[52,80],[58,92],[84,98],[24,112],[50,116],[70,122],[90,114]].map(p=>`<path d="M${p[0]} ${p[1]}h4v5h-4z" fill="${c[1]}"/>`).join(''),
+c=>[34,27,20,13,6].map((r,i)=>`<circle cx="50" cy="96" r="${r}" fill="${c[i%2?2:1]}"/>`).join(''),
+c=>`<path d="M34 134V76h32v58z" fill="${c[1]}"/><path d="M34 134 6 150h88l-28-16z" fill="${c[1]}" opacity=".45"/><circle cx="50" cy="104" r="5" fill="${c[2]}"/><path d="M43 134v-17q7-9 14 0v17z" fill="${c[2]}"/>`,
+c=>`<path d="M0 118Q14 104 28 118t28 0 28 0 28 0V150H0z" fill="${c[1]}"/><path d="M-10 130q14-14 28 0t28 0 28 0 28 0 28 0V150H-10z" fill="${c[2]}"/><circle cx="74" cy="84" r="13" fill="${c[1]}"/>`,
+c=>`<path d="M0 150 32 82l20 38 16-26 32 56z" fill="${c[2]}"/><path d="m32 82 10 19-10 6-9-5z" fill="${c[1]}"/>`,
+c=>[0,1,2,3,4].map(i=>`<path d="M${i*20} 150v-${12+i*13}h20v${12+i*13}z" fill="${c[1+i%2]}"/>`).join(''),
+c=>`<path d="M40 60h20l34 90H6z" fill="${c[1]}"/><path d="M44 128h12v22H44zM47 98h6v16h-6z" fill="${c[0]}"/><path d="M0 72h100v4H0z" fill="${c[2]}"/>`,
+c=>`<path d="M0 60h22q-2 50-22 90zM100 60H78q2 50 22 90z" fill="${c[2]}"/><path d="M36 150 48 66h4l12 84z" fill="${c[1]}"/>`];
+const hash=t=>{let h=7;for(const c of t)h=(h*31+c.charCodeAt(0))>>>0;return h};
+/* official posters from TMDB */
+let key=ls.get('acm-key',''),art=ls.get('acm-art',{}),busy=0,bad='';const queue=[],asked=new Set(),DAY=864e5;
+async function tmdb(path,q){const u=new URL('https://api.themoviedb.org/3'+path),o={};for(const k in q)u.searchParams.set(k,q[k]);
+ if(key.startsWith('ey'))o.headers={Authorization:'Bearer '+key};else u.searchParams.set('api_key',key);
+ const r=await fetch(u,o);if(r.status===401){bad='TMDB did not accept that key. Copy it again from your TMDB account settings.';throw Error('key')}
+ if(r.status===429){await new Promise(z=>setTimeout(z,2000));return tmdb(path,q)}if(!r.ok)throw Error(r.status);return r.json()}
+const words=d=>norm(d||'').split('-').filter(w=>w.length>2);
+async function find(f){
+ const names=[...new Set([f.t,info[f.k]?.e,f.o].filter(Boolean).flatMap(t=>[t,t.split(' + ')[0],t.replace(/\s*\([^)]*\)/g,'')]))],keys=names.map(norm),seen=new Map();
+ for(const n of names){for(const r of (await tmdb('/search/movie',{query:n,language:'es-ES',include_adult:'false'})).results||[])if(r.poster_path)seen.set(r.id,r);if(seen.size>30)break}
+ const yr=r=>+(r.release_date||'').slice(0,4),near=r=>f.y?Math.abs(yr(r)-f.y)<2:f.n?yr(r)>=new Date().getFullYear()-1:true;
+ const exact=r=>[r.title,r.original_title].some(t=>keys.includes(norm(t||'')));
+ const c=[...seen.values()].map(r=>({r,s:(exact(r)?2:0)+(near(r)?1:0)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s||b.r.popularity-a.r.popularity).slice(0,6);
+ const dir=(f.dir||'').split(',').map(words).filter(w=>w.length);
+ if(dir.length&&!/VV/.test(f.dir)){for(const{r}of c){const cr=await tmdb(`/movie/${r.id}/credits`,{});
+   if((cr.crew||[]).some(p=>p.job==='Director'&&dir.some(w=>{const n=words(p.name);return n.includes(w[w.length-1])||w.filter(x=>n.includes(x)).length>1})))return{p:r.poster_path,i:r.id}}return{p:''}}
+ const ok=c.filter(x=>x.s===3);return ok.length===1||(ok.length&&(f.y||f.n))?{p:ok[0].r.poster_path,i:ok[0].r.id}:{p:''}}
+function want(f){if(!key||bad||asked.has(f.k))return;const a=art[f.k];if(a&&(a.i||(!a.p&&Date.now()-a.at<7*DAY)))return;asked.add(f.k);queue.push(f);pump()}
+function pump(){while(busy<4&&queue.length&&!bad){const f=queue.shift();busy++;find(f).then(p=>{art[f.k]={...p,at:Date.now()};ls.set('acm-art',art);
+  if(p.p)document.querySelectorAll(`[data-po="${f.k}"]`).forEach(e=>{e.outerHTML=poster(f)});document.querySelectorAll(`[data-lb="${f.k}"]`).forEach(e=>{e.href=lbx(f)})}).catch(()=>{asked.delete(f.k)}).finally(()=>{busy--;status();pump()})}}
+function status(){const n=Object.values(art).filter(a=>a.p).length;$('ks').textContent=bad||(!key?'No key saved yet, so films show drawn posters.':busy||queue.length?`Finding posters. ${n} found so far.`:`${n} official posters loaded.`)}
+function poster(f){const p=art[f.k]?.p;if(p&&/^\/[\w.-]+$/.test(p)&&(want(f),1))return`<div class="po"><img src="https://image.tmdb.org/t/p/w342${p}" alt="" loading="lazy"></div>`;want(f);
+ const h=hash(f.k),P=f.y&&f.y<1962?BW:PAL,c=P[h%P.length],lum=parseInt(c[0].slice(1,3),16)*.3+parseInt(c[0].slice(3,5),16)*.59+parseInt(c[0].slice(5,7),16)*.11,ink=lum>140?'#17090c':'#fff',L=Math.max(...T(f).split(/\s+/).map(w=>w.length)),z=Math.min(19,100/L,T(f).length>40?10.5:T(f).length>24?13:19);
+ return`<div class="po" data-po="${esc(f.k)}" style="background:${c[0]};color:${ink}" aria-hidden="true"><svg viewBox="0 0 100 150" preserveAspectRatio="xMidYMax slice">${ART[(h>>>4)%ART.length](c)}</svg><span class="pt" style="font-size:${z.toFixed(1)}cqw">${esc(T(f))}</span></div>`}
+const tools=f=>`<a href="https://www.themoviedb.org/search/movie?query=${encodeURIComponent(f.o||f.t)}" target="_blank" rel="noopener">About this film on TMDB</a>`;
+
+/* watchlist */
+const W=w=>T(F[w.k]||w);
+const idOf=s=>[s.cid,s.d,s.t,s.v||''].join('|');
+function gcal(w,s,f){const c=cinemas.find(x=>x.id===s.cid)||{},z=x=>String(x).padStart(2,'0'),[h,m]=s.t.split(':').map(Number),e=h*60+m+(f?.min||120),d2=e>=1440?addDay(s.d,1):s.d,E=e%1440;
+ return'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Cinema: '+W(w))+`&dates=${s.d.replace(/-/g,'')}T${s.t.replace(':','')}00/${d2.replace(/-/g,'')}T${z(E/60|0)}${z(E%60)}00&ctz=Europe/Madrid&location=`+encodeURIComponent([s.cn,c.address,'Madrid'].filter(Boolean).join(', '))}
+function nag(){const w=Object.values(watch).filter(w=>!w.bought&&F[w.k]).map(w=>({w,s:(w.pick&&F[w.k].ss.find(s=>idOf(s)===w.pick.id))||F[w.k].ss[0]})).sort((a,b)=>(a.s.d+a.s.t).localeCompare(b.s.d+b.s.t));
+ $('nag').hidden=!w.length;if(w.length)$('nag').textContent=`${w.length} ticket${w.length>1?'s':''} still to buy. Next: ${W(w[0].w)}, ${nice(w[0].s.d)} ${w[0].s.t}`;
+ $('wn').textContent=w.length?`Watchlist ${w.length}`:'Watchlist'}
+function watchlist(){
+ const A=Object.values(watch),next=w=>{const f=F[w.k];return w.pick?w.pick.d+w.pick.t:f?f.ss[0].d+f.ss[0].t:'9'};A.sort((a,b)=>next(a).localeCompare(next(b)));
+ const G=[['Ticket still to buy',A.filter(w=>!w.bought&&F[w.k])],['Tickets bought',A.filter(w=>w.bought&&w.pick&&w.pick.d>=now.d)],['Waiting for dates',A.filter(w=>!w.bought&&!F[w.k])],['Watched',A.filter(w=>w.bought&&!(w.pick&&w.pick.d>=now.d))]];
+ $('wl').innerHTML=A.length?G.filter(g=>g[1].length).map(([n,a])=>`<h3 class="grp">${n}</h3>`+a.map(w=>item(w)).join('')).join(''):'<div class="empty"><h2>No films yet</h2><p>Tap the star beside a film in the list, or type a title above to keep it here until a cinema shows it.</p></div>'}
+function item(w){
+ const f=F[w.k],p=w.pick,live=p&&f&&f.ss.find(s=>idOf(s)===p.id),s=live||p,e=esc;let msg='',act='';
+ if(w.bought&&p){msg=`<p class="ok">${e(nice(p.d))} ${e(p.t)}, ${e(p.cn)}</p>`;act=(p.d>=now.d?`<a class="btn" target="_blank" rel="noopener" href="${e(gcal(w,p,f))}">Add to Google Calendar</a>`:'')+`<button class="btn" data-unbuy="${e(w.k)}">Not bought after all</button>`}
+ else if(!f)msg='<p class="by">No sessions loaded. It moves up as soon as one appears.</p>';
+ else{
+  if(p&&!live)msg='<p class="urg">The session you chose has passed or changed. Pick another.</p>';
+  else if(live){const pr=price(s.cid,s.d,s);msg=`<p class="urg">${e(nice(s.d))} ${e(s.t)}, ${e(s.cn)}${pr[0]?`. ${e(pr[0])}`:''}</p>${s.ns?'<p class="by">Tickets were not on sale at the last check.</p>':''}`;
+   act=`<a class="btn main" target="_blank" rel="noopener" href="${e(safe(s.u))}">${s.ns?'Check ticket page':'Buy ticket'}</a><button class="btn" data-buy="${e(w.k)}">I've bought it</button><a class="btn" target="_blank" rel="noopener" href="${e(gcal(w,s,f))}">Add to Google Calendar</a>`}
+  else msg=f.ss.length===1?'<p class="urg">Only one session listed. Choose it below.</p>':`<p class="by">${f.ss.length} sessions. Choose one:</p>`;
+  const id='w|'+w.k,max=open.has(id)?99:6;
+  act=`<div class="times">${f.ss.slice(0,max).map(x=>`<button class="t pick${x.ns?' ns':''}" data-pick="${e(w.k)}" data-id="${e(idOf(x))}" aria-pressed="${p?.id===idOf(x)}"><small>${e(nice(x.d))}</small>${e(x.t)}<small>${e(x.cn)}${x.v?', '+e(x.v):''}</small></button>`).join('')}${f.ss.length>max?`<button class="more" data-more="${e(id)}">${f.ss.length-max} more</button>`:''}</div>`+(act?`<div class="acts">${act}</div>`:'')}
+ return`<article class="wi">${poster(f||w)}<div><div class="top"><h3>${e(W(w))}</h3><button class="x" data-del="${e(w.k)}" aria-label="Remove ${e(W(w))}">Remove</button></div>${msg}${/^<div/.test(act)?act:act?`<div class="acts">${act}</div>`:''}</div></article>`}
+function put(k,v){if(v)watch[k]=v;else delete watch[k];ls.set('acm-watch',watch);draw()}
+
+/* savings and cinemas */
+const SAVE=[['Free','Cineteca with JOBO',"Madrid's free youth culture pass covers Cineteca, Monday to Friday. Up to a quarter of the seats, bookable from 10 days before. The upper age was 26 and the city announced 30, so check yours when you register.",'Time Out, July 2026, and Madrid Destino','https://www.madrid-destino.com/jobo'],
+['€2','Cine Doré',"Student price for degree and postgraduate students at Spanish universities. Normal price €3. Ten films cost €20. If the web says sold out, the box office still sells tickets for that day from 17:00 to 20:00.",'Filmoteca Española, checked 28 Dec 2026','https://entradasfilmoteca.sacatuentrada.es/es'],
+['€4.90','Verdi classics','The “Jueves de Imprescindibles” Thursday classics, for everyone. €3.90 for Amigos del Verdi members.','Cines Verdi, checked 28 Dec 2026','https://madrid.cines-verdi.com/promos'],
+['€5.40','Renoir and Princesa','Mondays and Wednesdays for everyone, online, except public holidays. With a student card or Carné Joven, the first Friday session is €7 at the box office only.','Cines Renoir, checked 28 Dec 2026','https://www.cinesrenoir.com/precios/madrid/'],
+['Card','Embajadores and Río','Student or Carné Joven discount on Tuesdays and Thursdays. You must show the card at the door. Mondays and Wednesdays are reported at about €5.50 for everyone.','Cines Embajadores for the card discount; Chollometro for the price','https://cinesembajadores.es/tarifas/'],
+['€3.50','Sala Berlanga','The usual price for its film cycles, plus a booking fee online.','Fundación SGAE cycles, reported by Time Out and eldiario.es','https://salaberlanga.com/'],
+['~€4','Círculo de Bellas Artes','Classics with Carné Joven, at the box office. The normal price for classics is about €5.50. New releases have a Carné Joven price at the first Friday session.','European Youth Card listing, so confirm before you go','https://www.circulobellasartes.com/en/cine-estudio/'],
+['~€5','mk2 Cine Paz','Wednesdays with the mk2 card, except holidays and special events.','Reported on Chollometro, so confirm before you go','https://www.cinepazmadrid.es/es/promos'],
+['~€5.70','Golem','Mondays and Wednesdays, except holidays. The first session on weekdays also has a reduced price.','Reported by Time Out, so confirm before you go','https://www.golem.es/golem/golem-madrid'],
+['~€5.90','Verdi Mondays','Reduced price for everyone on Mondays.','Reported on Chollometro, so confirm before you go','https://madrid.cines-verdi.com/promos']];
+function savings(){$('tog').innerHTML=HAVE.map(([k,n])=>`<button class="chip" data-have="${k}" aria-pressed="${!!have[k]}">${n}</button>`).join('');
+ $('sv').innerHTML=SAVE.map(([p,t,d,s,u])=>`<article class="sv"><div class="p">${p}</div><div><h3>${t}</h3><p>${d}</p><p class="src"><a href="${u}" target="_blank" rel="noopener">Official page</a>. Source: ${s}.</p></div></article>`).join('')}
+function cines(){$('cl').innerHTML=cinemas.map(c=>{const n=(c.sessions||[]).filter(s=>s.d>now.d||(s.d===now.d&&s.t>=now.t)).length,ck=c.checkedAt?new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}).format(new Date(c.checkedAt)):'';
+ return`<article class="ci"><h3><a href="${esc(safe(c.url))}" target="_blank" rel="noopener">${esc(c.name)}</a></h3><span>${esc(c.address)}, ${esc(c.area)}</span><div>${c.season&&!n?esc(c.season):`${n} sessions ahead`}${n&&c.through?`, loaded to ${esc(nice(c.through))}`:''}</div>${c.partial?'<div class="part">Some films still missing. The next update fills them in.</div>':''}<span>Checked ${esc(ck)}</span></article>`}).join('')}
+
+/* events */
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.day){st.day=d.day;draw()}else if(d.kind){st.kind=d.kind;draw()}else if('cin'in d){st.cin=d.cin;draw()}
+ else if(d.show){shown=d.show;highlights();$('sheet').showModal();$('sheet').scrollTop=0}
+ else if(b.id==='shx')$('sheet').close()
+ else if(d.more){open.has(d.more)?open.delete(d.more):open.add(d.more);draw()}
+ else if(d.star){const f=F[d.star];watch[d.star]?put(d.star,null):f&&put(d.star,{k:d.star,t:f.t,added:now.d,pick:null,bought:false})}
+ else if(d.del)put(d.del,null)
+ else if(d.pick){const w=watch[d.pick],s=F[d.pick]?.ss.find(x=>idOf(x)===d.id);if(w&&s)put(d.pick,{...w,pick:w.pick?.id===d.id?null:{id:d.id,cid:s.cid,cn:s.cn,d:s.d,t:s.t,v:s.v||'',u:s.u||'',ns:s.ns||0}})}
+ else if(d.buy)put(d.buy,{...watch[d.buy],bought:true})
+ else if(d.unbuy)put(d.unbuy,{...watch[d.unbuy],bought:false})
+ else if(d.have){have={...have,[d.have]:!have[d.have]};ls.set('acm-have',have);draw()}});
+$('kf').addEventListener('submit',e=>{e.preventDefault();const v=$('key').value.trim();if(!v)return;key=v;bad='';$('key').value='';ls.set('acm-key',key);asked.clear();art=Object.fromEntries(Object.entries(art).filter(x=>x[1].p));status();draw()});
+$('sheet').addEventListener('close',()=>{shown=''});$('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))$('sheet').close()});
+$('q').addEventListener('input',e=>{const was=st.q;st.q=e.target.value;if(st.q.trim()&&!was.trim())st.day='all';draw()});
+$('addf').addEventListener('submit',e=>{e.preventDefault();const t=$('addt').value.trim(),k=norm(t);if(!t)return;$('addt').value='';if(!watch[k])put(k,{k,t:F[k]?.t||t,added:now.d,pick:null,bought:false})});
+function route(){const v=['films','foryou','watchlist','savings','cinemas'].includes(location.hash.slice(1))?location.hash.slice(1):'films';
+ for(const s of['films','foryou','watchlist','savings','cinemas'])$('v-'+s).hidden=s!==v;
+ document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+watch=ls.get('acm-watch',{});draw();
+setInterval(()=>{const n=madrid();if(n.t!==now.t&&!document.hidden)draw()},60000);
+
+/* data */
+const ORDER=['dore','cineteca','verdi','paz','embajadores','rio','princesa','plazaesp','retiro','golem','berlanga','circulo','equis','artistic','cibeles'];
+function setCin(a){cinemas=a.filter(c=>c&&c.id&&Array.isArray(c.sessions)).sort((x,y)=>(ORDER.indexOf(x.id)+99)%99-(ORDER.indexOf(y.id)+99)%99);loaded=true;fail=false;draw()}
+const L=document.createElement('script');L.src='listings.js?h='+Math.floor(Date.now()/36e5);L.onload=()=>setCin(window.LISTINGS||[]);L.onerror=()=>{fail=true;draw()};const Y=document.createElement('script');Y.src='foryou.js?h='+Math.floor(Date.now()/36e5);Y.onload=()=>{lb=window.FORYOU?.match||{};picks=window.FORYOU?.picks||{};info=window.FORYOU?.info||{};draw()};document.head.append(L,Y);status();
+}
+</script>
+
+</body></html>

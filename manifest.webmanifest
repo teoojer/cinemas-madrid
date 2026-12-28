@@ -1,0 +1,1 @@
+{"name": "All-in-one Cinemas Madrid", "short_name": "Cines Madrid", "start_url": "./", "display": "standalone", "background_color": "#ffffff", "theme_color": "#c8102e", "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png"}]}
